@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santuario Cristiano - Versículo del Día</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: url(fondo.jpg)
+            background-size cover;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+}
+        
+        .versiculo-card {
+            flex: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        .versiculo {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            text-align: center;
+        }
+        .versiculo h2 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .versiculo h3 {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #34495e;
+            margin: 10px 0;
+        }
+        .versiculo p {
+            font-size: 1rem;
+            color: #555;
+        }
+        .info-card {
+            flex: 1;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border-left: 2px solid #e0e0e0;
+        }
+        .info-card img {
+            max-width: 120px;
+            margin-bottom: 20px;
+        }
+        .info-card h1 {
+            font-size: 1.4rem;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+        .info-card p {
+            margin: 5px 0;
+            color: #34495e;
+            font-size: 1rem;
+        }
+        .info-card a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .info-card {
+                border-left: none;
+                border-top: 2px solid #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="versiculo-card">
+        <div class="versiculo" id="versiculo">
+            <!-- Versículo aleatorio -->
+        </div>
+    </div>
+
+    <div class="info-card">
+        <img src="logo.jpg">
+        <h1>Santuario Cristiano</h1>
+        <p><strong>Dirección:</strong> Los Gauchos 960</p>
+        <p><strong>Tel:</strong> 2966 47-4877</p>
+        <p><strong>Instagram:</strong> 
+            <a href="https://instagram.com/santuario_cristiano" target="_blank">@santuario_cristiano</a>
+            <p><strong>Horarios de Reunión:</strong></p>
+            <p><strong>Miercoles 20hs</strong></p>
+        <p><strong>Sábado 20hs</strong></p>
+            <p><strong>Domingo 19hs<strong><p>
+    
+    </div>
+
+    <script>
+        const versiculos = [
+            { frase: "No estás solo, Dios camina con vos.", cita: "Josué 1:9", texto: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas." },
+            { frase: "Cuando sientas que no podés más, Él te sostiene.", cita: "Isaías 41:10", texto: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia." },
+            { frase: "Tu corazón quebrantado no le es indiferente a Dios.", cita: "Salmos 34:18", texto: "Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu." },
+            { frase: "Jesús es tu descanso en medio del cansancio.", cita: "Mateo 11:28", texto: "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar." },
+            { frase: "Cristo es tu fuerza en toda debilidad.", cita: "Filipenses 4:13", texto: "Todo lo puedo en Cristo que me fortalece." },
+            { frase: "Aunque todo cambie, la fidelidad de Dios permanece.", cita: "Lamentaciones 3:22-23", texto: "Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad." },
+            { frase: "Aun en la oscuridad, Dios es tu luz.", cita: "Salmos 27:1", texto: "Jehová es mi luz y mi salvación; ¿de quién temeré? Jehová es la fortaleza de mi vida; ¿de quién he de atemorizarme?" },
+            { frase: "Dios sostiene tu vida en sus manos.", cita: "Deuteronomio 31:8", texto: "Y Jehová va delante de ti; él estará contigo, no te dejará, ni te desamparará; no temas ni te intimides." },
+            { frase: "Dios te ama tanto que entregó a su Hijo por vos.", cita: "Juan 3:16", texto: "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna." },
+            { frase: "Aun con tus errores, Dios te amó primero.", cita: "Romanos 5:8", texto: "Mas Dios muestra su amor para con nosotros, en que siendo aún pecadores, Cristo murió por nosotros." },
+            { frase: "El amor verdadero todo lo soporta, todo lo cree.", cita: "1 Corintios 13:4-7", texto: "El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; no se goza de la injusticia, mas se goza de la verdad. Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta." },
+            { frase: "El amor de Dios echa fuera todo temor.", cita: "1 Juan 4:18-19", texto: "En el amor no hay temor, sino que el perfecto amor echa fuera el temor; porque el temor lleva en sí castigo. De donde el que teme, no ha sido perfeccionado en el amor. Nosotros le amamos a él, porque él nos amó primero." },
+            { frase: "Amá como Cristo te amó.", cita: "Juan 15:12", texto: "Este es mi mandamiento: Que os améis unos a otros, como yo os he amado." },
+            { frase: "El amor es la señal de que conocés a Dios.", cita: "1 Juan 4:7-8", texto: "Amados, amémonos unos a otros; porque el amor es de Dios. Todo aquel que ama, es nacido de Dios, y conoce a Dios. El que no ama, no ha conocido a Dios; porque Dios es amor." },
+            { frase: "El amor de Cristo no se puede separar de vos.", cita: "Romanos 8:38-39", texto: "Por lo cual estoy seguro de que ni la muerte, ni la vida, ni ángeles, ni principados, ni potestades, ni lo presente, ni lo por venir, ni lo alto, ni lo profundo, ni ninguna otra cosa creada nos podrá separar del amor de Dios, que es en Cristo Jesús Señor nuestro." },
+            { frase: "Dios es tu refugio y fortaleza en la tormenta.", cita: "Salmos 46:1", texto: "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones." },
+            { frase: "Entregale tu carga a Dios, Él nunca falla.", cita: "Salmos 55:22", texto: "Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo." },
+            { frase: "En tus pruebas, Dios mismo te consuela.", cita: "2 Corintios 1:3-4", texto: "Bendito sea el Dios y Padre de nuestro Señor Jesucristo, Padre de misericordias y Dios de toda consolación, el cual nos consuela en todas nuestras tribulaciones, para que podamos también nosotros consolar a los que están en cualquier tribulación, por medio de la consolación con que nosotros somos consolados por Dios." },
+            { frase: "Orá y confiá, su paz guardará tu corazón.", cita: "Filipenses 4:6-7", texto: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús." },
+            { frase: "Tu socorro viene del Señor, el creador de todo.", cita: "Salmos 121:1-2", texto: "Alzaré mis ojos a los montes; ¿De dónde vendrá mi socorro? Mi socorro viene de Jehová, que hizo los cielos y la tierra." },
+            { frase: "Cuando sientas miedo, confiá en Dios.", cita: "Salmos 56:3", texto: "En el día que temo, yo en ti confío." },
+            { frase: "En medio del dolor, Dios multiplica tu paz.", cita: "Isaías 26:3", texto: "Tú guardarás en completa paz a aquel cuyo pensamiento en ti persevera; porque en ti ha confiado." },
+            { frase: "Perdonar abre la puerta al perdón de Dios.", cita: "Mateo 6:14-15", texto: "Porque si perdonáis a los hombres sus ofensas, os perdonará también a vosotros vuestro Padre celestial; mas si no perdonáis a los hombres sus ofensas, tampoco vuestro Padre os perdonará vuestras ofensas." },
+            { frase: "Así como Dios te perdonó, perdoná también.", cita: "Efesios 4:32", texto: "Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó a vosotros en Cristo." },
+            { frase: "Perdoná como Cristo te perdonó.", cita: "Colosenses 3:13", texto: "Soportándoos unos a otros, y perdonándoos unos a otros si alguno tuviere queja contra otro. De la manera que Cristo os perdonó, así también hacedlo vosotros." },
+            { frase: "Antes de orar, soltá la ofensa.", cita: "Marcos 11:25", texto: "Y cuando estéis orando, perdonad, si tenéis algo contra alguno, para que también vuestro Padre que está en los cielos os perdone a vosotros vuestras ofensas." },
+            { frase: "Dios se deleita en mostrar misericordia.", cita: "Miqueas 7:18", texto: "¿Qué Dios como tú, que perdona la maldad, y olvida el pecado del remanente de su heredad? No retuvo para siempre su enojo, porque se deleita en misericordia." },
+            { frase: "El perdón trae paz al corazón.", cita: "Proverbios 17:9", texto: "El que cubre la falta busca amistad; mas el que la divulga, aparta al amigo." },
+            { frase: "Perdonar libera el alma.", cita: "Lucas 6:37", texto: "No juzguéis, y no seréis juzgados; no condenéis, y no seréis condenados; perdonad, y seréis perdonados." },
+            { frase: "Dios tiene planes de paz para tu vida.", cita: "Jeremías 29:11", texto: "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis." },
+            { frase: "Cristo vino para darte vida en abundancia.", cita: "Juan 10:10", texto: "El ladrón no viene sino para hurtar y matar y destruir; yo he venido para que tengan vida, y para que la tengan en abundancia." },
+            { frase: "Tu vida es valiosa: vivirás para contar las obras de Dios.", cita: "Salmos 118:17", texto: "No moriré, sino que viviré, y contaré las obras de Jehová." },
+            { frase: "En el Señor siempre hay nuevas fuerzas.", cita: "Isaías 40:31", texto: "Pero los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán." },
+            { frase: "Dios es fuente de esperanza, gozo y paz.", cita: "Romanos 15:13", texto: "Y el Dios de esperanza os llene de todo gozo y paz en el creer, para que abundéis en esperanza por el poder del Espíritu Santo." },
+            { frase: "Dios escucha tus lágrimas y tu dolor.", cita: "Salmos 56:8", texto: "Has contado mis pasos; pon mis lágrimas en tu frasco; ¿no están todas registradas en tu libro?" },
+            { frase: "Nunca pierdas la esperanza, Él sostiene tu vida.", cita: "1 Pedro 5:7", texto: "Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros." },
+            { frase: "Dios es tu refugio cuando sientes desesperanza.", cita: "Salmos 9:9", texto: "Jehová es refugio del pobre, amparo en tiempos de angustia." },
+            { frase: "Ninguna tentación es más fuerte que la ayuda de Dios.", cita: "1 Corintios 10:13", texto: "No os ha sobrevenido ninguna tentación que no sea humana; pero fiel es Dios, que no os dejará ser tentados más de lo que podéis resistir, sino que dará también juntamente con la tentación la salida, para que podáis soportar." },
+            { frase: "Cristo es quien te hace verdaderamente libre.", cita: "Juan 8:36", texto: "Así que, si el Hijo os libertare, seréis verdaderamente libres." },
+            { frase: "El pecado ya no tiene dominio sobre vos.", cita: "Romanos 6:14", texto: "Porque el pecado no se enseñoreará de vosotros; pues no estáis bajo la ley, sino bajo la gracia." },
+            { frase: "Dios te llamó a vivir en libertad, no en esclavitud.", cita: "Gálatas 5:1", texto: "Estad, pues, firmes en la libertad con que Cristo nos hizo libres, y no estéis otra vez sujetos al yugo de esclavitud." },
+            { frase: "En Cristo sos una nueva persona, todo quedó atrás.", cita: "2 Corintios 5:17", texto: "De modo que si alguno está en Cristo, nueva criatura es; las cosas viejas pasaron; he aquí todas son hechas nuevas." },
+            { frase: "El Señor fortalece a los débiles para resistir la tentación.", cita: "Efesios 6:10-11", texto: "Por lo demás, hermanos míos, fortaleceos en el Señor, y en el poder de su fuerza. Vestíos de toda la armadura de Dios, para que podáis estar firmes contra las asechanzas del diablo." },
+            { frase: "Dios puede romper cualquier cadena que te ata.", cita: "Salmos 107:14", texto: "Él los sacó de la oscuridad y de la sombra de muerte, y quebró sus cadenas." }
+        ];
+
+        function mostrarVersiculo() {
+            const randomIndex = Math.floor(Math.random() * versiculos.length);
+            const v = versiculos[randomIndex];
+            document.getElementById("versiculo").innerHTML = `
+                <h2>“${v.frase}”</h2>
+                <h3>${v.cita}</h3>
+                <p>${v.texto}</p>
+            `;
+        }
+
+        window.onload = mostrarVersiculo;
+    </script>
+</body>
+</html></div>
